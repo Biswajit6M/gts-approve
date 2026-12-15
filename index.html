@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data: https:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>GTS post approvals</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>GTS post approvals</h1>
+    <div class="head-actions">
+      <button id="btn-import" class="ghost" hidden>Import from Buffer</button>
+      <button id="btn-new" class="ghost" hidden>New draft</button>
+      <button id="btn-refresh" class="ghost" hidden>Refresh</button>
+      <button id="btn-settings" class="ghost">Settings</button>
+    </div>
+  </header>
+
+  <section id="settings" class="panel" hidden>
+    <h2>Connect to your drafts</h2>
+    <p class="muted">This page reads and saves drafts in your private GitHub repo. Use a fine-grained GitHub token that can reach only that repo (Contents: read and write, Actions: read and write). It stays in this browser only.</p>
+    <label>Repo owner <input id="set-owner" autocomplete="off" spellcheck="false"></label>
+    <label>Repo name <input id="set-repo" autocomplete="off" spellcheck="false"></label>
+    <label>GitHub token <input id="set-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+    <div class="row">
+      <button id="btn-save-settings">Save and connect</button>
+      <button id="btn-forget" class="danger ghost">Forget token on this browser</button>
+    </div>
+  </section>
+
+  <nav id="tabs" hidden>
+    <button data-tab="review" class="tab active">To review <span id="count-review"></span></button>
+    <button data-tab="scheduled" class="tab">Scheduled <span id="count-scheduled"></span></button>
+    <button data-tab="done" class="tab">Posted and rejected <span id="count-done"></span></button>
+  </nav>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <main id="list"></main>
+
+  <template id="tpl-empty"><p class="empty">Nothing here right now.</p></template>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
